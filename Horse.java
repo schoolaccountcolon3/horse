@@ -4,4 +4,8 @@ public class Horse {
     private boolean needsToPee;
     private String location;
     
+
+    public getHealth () {
+        return health;
+    }
 }
