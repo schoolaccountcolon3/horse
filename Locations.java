@@ -3,16 +3,31 @@ import java.util.List;
 import java.util.Scanner;
 
 public class Locations {
-    public static void manageFields(Horse horse, Scanner scan) {
+    public static void manageGeneric(Horse horse, Scanner scan, List<Choice> choices) {
         Main.clearScreen();
-        Main.print(String.format("You are in the %s. (Health: %d)", horse.getLocation(), horse.getHealth()));
+        Main.print(String.format("You are in the %s. (Health: %d | Time: %s)", horse.getLocation(), horse.getHealth(), horse.getTime()));
         Main.print("What would you like to do?");
 
+        choices.add(new Choice("Search for items", () -> {
+            horse.searchForItems(horse.getLocation());
+        }));
+
+        choices.add(new Choice("View Inventory", () -> {
+            Main.print("Nothing in your inventory yet.");
+        }));
+
+        Main.runMenu(scan, choices);
+        Main.sleep(1000);
+    }
+
+    public static void manageFields(Horse horse, Scanner scan) {
         List<Choice> choices = new ArrayList<>();
 
         choices.add(new Choice("Eat grass (+10 health)", () -> {
-            horse.setHealth(horse.getHealth() + 10);
-            if(horse.getHealth() != 100) {
+            if (horse.getHealth() == 100) {
+                Main.print("You eat some grass, though you are already at full health.");
+            } else {
+                horse.setHealth(horse.getHealth() + 10);
                 Main.print("You munch some grass. Health is now " + horse.getHealth() + ".");
             }
         }));
@@ -29,17 +44,17 @@ public class Locations {
             }));
         }
 
-        Main.runMenu(scan, choices);
-        Main.sleep(1000);
+        manageGeneric(horse, scan, choices);
     }
 
     public static void manageTown(Horse horse, Scanner scan) {
-        Main.clearScreen();
-        Main.print("You are in the town. What would you like to do?");
-
         List<Choice> choices = new ArrayList<>();
-        choices.add(new Choice("Return to the fields", () -> horse.setLocation("fields")));
 
-        Main.runMenu(scan, choices);
+        choices.add(new Choice("Return to the fields", () -> {
+            horse.setLocation("fields");
+            Main.print("You trot back to the fields.");
+        }));
+
+        manageGeneric(horse, scan, choices);
     }
 }
