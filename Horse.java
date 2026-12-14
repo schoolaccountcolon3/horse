@@ -1,0 +1,7 @@
+public class Horse {
+    private int health;
+    private String name;
+    private boolean needsToPee;
+    private String location;
+    
+}
