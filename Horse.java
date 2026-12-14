@@ -8,4 +8,8 @@ public class Horse {
     public getHealth () {
         return health;
     }
+
+    public getLocation () {
+        return location;
+    }
 }
