@@ -1,31 +1,11 @@
 import java.util.Scanner;
-import java.time.Duration;
 import java.util.List;
 
 public class Main {
 
-    public static void print(String input) {
-        System.out.println(input);
-    }
-
-    public static void clearScreen() {
-        print("\033[H\033[2J");
-        System.out.flush();
-    }
-
-    public static void sleep(int ms) {
-        try {
-            Thread.sleep(ms);
-            
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-        }
-
-    }
-
     public static void runMenu(Scanner scanner, List<Choice> choices) {
         for (int i = 0; i < choices.size(); i++) {
-            print((i + 1) + ". " + choices.get(i).label);
+            Util.print((i + 1) + ". " + choices.get(i).label);
         }
     
         while (true) {
@@ -38,18 +18,18 @@ public class Main {
                     return;
                 }
             } catch (NumberFormatException ignored) {}
-            print("Please enter a number from 1 to " + choices.size() + ".");
+            Util.print("Please enter a number from 1 to " + choices.size() + ".");
         }
     }
 
     public static void setup(Horse horse, Scanner scanner) {
-        clearScreen();
-        print("Welcome to Horse Simulator!");
-        print("You are a horse");
-        print("What is your name?");
+        Util.clearScreen();
+        Util.print("Welcome to Horse Simulator!");
+        Util.print("You are a horse");
+        Util.print("What is your name?");
         horse.setName(scanner.nextLine());
 
-        sleep(500);
+        Util.sleep(500);
     }
 
     public static void main(String[] args) {
@@ -58,20 +38,34 @@ public class Main {
         setup(horse, scanner);
     
         while (horse.getHealth() > 0) {
-            switch (horse.getLocation()) {
-                case "fields":
-                    Locations.manageFields(horse, scanner);
-                    break;
-                case "town":
-                    Locations.manageTown(horse, scanner);
-                    break;
-                default:
-                    print("Unknown location: " + horse.getLocation());
-                    return;
+            if (horse.getCurrentEvent() != null) {
+                switch (horse.getCurrentEvent()) {
+                    case "barFight":
+                        Events.manageBarFight(horse, scanner);
+                        break;
+                    default:
+                        Util.print("Unknown event: " + horse.getCurrentEvent());
+                        horse.setCurrentEvent(null);
+                }
+            } else {
+                switch (horse.getLocation()) {
+                    case "fields":
+                        Locations.manageFields(horse, scanner);
+                        break;
+                    case "town":
+                        Locations.manageTown(horse, scanner);
+                        break;
+                    case "pub":
+                        Locations.managePub(horse, scanner);
+                        break;
+                    default:
+                        Util.print("Unknown location: " + horse.getLocation());
+                        return;
+                }
             }
         }
     
-        print("Game over!");
+        Util.print("Game over!");
         scanner.close();
     }
 }
