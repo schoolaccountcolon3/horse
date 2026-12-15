@@ -6,6 +6,10 @@ import java.util.List;
 public class Util {
     private static final List<String> pendingLines = new ArrayList<>();
 
+    public static void basicPrint(String input) {
+        System.out.println(input);
+    }
+
     public static void print(String input) {
         String[] lines = String.valueOf(input)
             .replace("\r\n", "\n")

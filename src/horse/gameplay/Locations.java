@@ -11,7 +11,7 @@ import java.util.Scanner;
 public class Locations {
     public static void manageGeneric(Horse horse, Scanner scan, List<Choice> choices, boolean showSearch) {
         Util.clearScreen();
-        Util.print(String.format("You are in the %s. (Health: %d | Time: %s)", horse.getLocation(), horse.getHealth(), horse.getTime()));
+        Util.print(String.format("You are in the %s. (Health: %d | Time: %s | Money: %d)", horse.getLocation(), horse.getHealth(), horse.getTime(), horse.getMoney()));
         Util.print("What would you like to do?");
 
         if(showSearch) {
@@ -23,7 +23,7 @@ public class Locations {
         choices.add(new Choice("View Inventory", () -> {
             Util.clearScreen();
             horse.viewInventory();
-            Util.print("Press Enter to exit");
+            Util.basicPrint("Press Enter to exit");
             Util.display();
             scan.nextLine();
         }));
@@ -38,23 +38,23 @@ public class Locations {
 
         choices.add(new Choice("Eat grass (+10 health)", () -> {
             if (horse.getHealth() == 100) {
-                Util.print("You eat some grass, though you are already at full health.");
+                Util.basicPrint("You eat some grass, though you are already at full health.");
             } else {
                 horse.setHealth(horse.getHealth() + 10);
-                Util.print("You munch some grass. Health is now " + horse.getHealth() + ".");
+                Util.basicPrint("You munch some grass. Health is now " + horse.getHealth() + ".");
             }
         }));
 
         if (!horse.getDiscoveredTown()) {
             choices.add(new Choice("Look around", () -> {
                 horse.setDiscoveredTown(true);
-                Util.print("You squint across the horizon and discover a town!");
+                Util.basicPrint("You squint across the horizon and discover a town!");
             }));
         } else {
             choices.add(new Choice("Go to town", () -> {
                 horse.setLocation("town");
                 horse.passTime(60);
-                Util.print("You trot off toward the town.");
+                Util.basicPrint("You trot off toward the town.");
             }));
         }
 
@@ -65,18 +65,18 @@ public class Locations {
         List<Choice> choices = new ArrayList<>();
 
         choices.add(new Choice("Talk with receptionist", () -> {
-            Util.print("this will do something at some point");
+            Util.basicPrint("this will do something at some point");
         }));
 
 
         choices.add(new Choice("Go to sleep", () -> {
             horse.passTime(300);
-            Util.print("You decide to take a nap.");
+            Util.basicPrint("You decide to take a nap.");
         }));
 
         choices.add(new Choice("Return to the town", () -> {
             horse.setLocation("town");
-            Util.print("You leave the Inn.");
+            Util.basicPrint("You leave the Inn.");
         }));
 
         manageGeneric(horse, scan, choices, false);
@@ -87,27 +87,27 @@ public class Locations {
 
         choices.add(new Choice("Go to the pub", () -> {
             if(horse.getBannedFromBar()) {
-                Util.print("You are banned from the pub.");
+                Util.basicPrint("You are banned from the pub.");
             } else {
                 horse.setLocation("pub");
-                Util.print("You discover the local pub.");
+                Util.basicPrint("You discover the local pub.");
             }
         }));
 
         choices.add(new Choice("Check out the local market", () -> {
             horse.setCurrentEvent("townStore");
-            Util.print("You walk up to the market.");
+            Util.basicPrint("You walk up to the market.");
         }));
 
         choices.add(new Choice("Go rest at the Inn", () -> {
             horse.setLocation("inn");
-            Util.print("You decide to go get some sleep at the inn.");
+            Util.basicPrint("You decide to go get some sleep at the inn.");
         }));
 
         choices.add(new Choice("Return to the fields", () -> {
             horse.setLocation("fields");
             horse.passTime(60);
-            Util.print("You trot back to the fields.");
+            Util.basicPrint("You trot back to the fields.");
         }));
 
         manageGeneric(horse, scan, choices, true);
@@ -117,7 +117,7 @@ public class Locations {
         List<Choice> choices = new ArrayList<>();
 
         choices.add(new Choice("pee on the floor", () -> {
-            Util.print("Why would you do that???");
+            Util.basicPrint("Why would you do that???");
         }));
 
         manageGeneric(horse, scan, choices, true);

@@ -21,6 +21,7 @@ public class Horse {
     private boolean bannedFromBar;
     
     private int health = 0;
+    private int money = 0;
     private int timesSearched;
     private int time;
 
@@ -51,6 +52,10 @@ public class Horse {
 
     public int getHealth () {
         return health;
+    }
+
+    public int getMoney() {
+        return money;
     }
 
     public String getLocation() {
@@ -88,6 +93,10 @@ public class Horse {
         health = Math.max(0, Math.min(100, newHealth));
     }
 
+    public void setMoney(int newMoney) {
+        money = newMoney;
+    }
+
     public void setName(String newName) {
         name = newName;
     }
@@ -118,7 +127,11 @@ public class Horse {
             cumulative += drop.chance;
             if (roll < cumulative) {
                 int amount = rand.nextInt(drop.maxAmount - drop.minAmount + 1) + drop.minAmount;
-                addItem(drop.item, amount);
+                if(drop.item.equals("money")) {
+                    addMoney(amount);
+                } else {
+                    addItem(drop.item, amount);
+                }
                 Util.print(String.format(drop.message, amount));
                 return;
             }
@@ -129,6 +142,10 @@ public class Horse {
 
     public void addItem(String item, int amount) {
         inventory.put(item, inventory.getOrDefault(item, 0) + amount);
+    }
+
+    public void addMoney(int amount) {
+        money = Math.max(0, money + amount);
     }
 
     public void viewInventory() {
@@ -167,11 +184,11 @@ public class Horse {
                 break;
 
             case "pub":
-                Util.print("You found some beer!");
+                Util.basicPrint("You found some beer!");
                 Util.sleep(1500);
-                Util.print("Uh oh.");
+                Util.basicPrint("Uh oh.");
                 Util.sleep(1000);
-                Util.print("You just took that beer. That guy is NOT happy with you");
+                Util.basicPrint("You just took that beer. That guy is NOT happy with you");
                 Util.sleep(1500);
                 setCurrentEvent("barFight");
                 return;

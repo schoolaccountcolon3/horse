@@ -76,15 +76,14 @@ public class Main {
                         Locations.manageInn(horse, scanner);
                         break;
                     default:
-                        Util.print("Unknown location: " + horse.getLocation());
+                        Util.basicPrint("Unknown location: " + horse.getLocation());
                         Util.display();
                         return;
                 }
             }
         }
     
-        Util.print("Game over!");
-        Util.display();
+        Util.basicPrint("Game over!");
         scanner.close();
     }
 }

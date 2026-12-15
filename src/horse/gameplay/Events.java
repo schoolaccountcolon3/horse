@@ -13,7 +13,7 @@ import java.util.Scanner;
 public class Events {
     public static void manageGenericStore(Horse horse, Scanner scan, Store store) {
         Util.clearScreen();
-        Util.print(String.format("Welcome to the store! (Health: %d | Time: %s)", horse.getHealth(), horse.getTime()));
+        Util.print(String.format("Welcome to the store! (Money: $%d | Time: %s)", horse.getMoney(), horse.getTime()));
         Util.print("Here is what is for sale.");
 
         List<Choice> choices = new ArrayList<>();
@@ -29,13 +29,13 @@ public class Events {
                 // TODO add money management
                 Store.ItemDetails current = store.getItem(item);
                 if (current.amount() <= 0) {
-                    Util.print(item + " is sold out.");
+                    Util.basicPrint(item + " is sold out.");
                     return;
                 }
 
                 store.setItemAmount(item, current.amount() - 1);
                 horse.addItem(item, 1);
-                Util.print("You bought " + item + ".");
+                Util.basicPrint("You bought " + item + ".");
             }));
         }
 
@@ -56,12 +56,12 @@ public class Events {
         List<Choice> choices = new ArrayList<>();
 
         choices.add(new Choice("Dodge and apologize", () -> {
-            Util.print("You duck gracefully. He calms down.");
+            Util.basicPrint("You duck gracefully. He calms down.");
             horse.setCurrentEvent(null);
         }));
 
         choices.add(new Choice("Kick him and run outside", () -> {
-            Util.print("You knock over three tables and bolt out the door!");
+            Util.basicPrint("You knock over three tables and bolt out the door!");
             horse.setBannedFromBar(true);
             horse.setLocation("town");
             horse.setCurrentEvent(null);
@@ -69,7 +69,7 @@ public class Events {
 
         choices.add(new Choice("Take the hit", () -> {
             horse.setHealth(horse.getHealth() - 20);
-            Util.print("Ouch! You stay in the fight.");
+            Util.basicPrint("Ouch! You stay in the fight.");
         }));
 
         Main.runMenu(scan, choices);
