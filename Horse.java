@@ -1,5 +1,7 @@
 import java.util.Arrays;
 import java.util.Random;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 public class Horse {
     private String name;
@@ -8,12 +10,13 @@ public class Horse {
     private String currentEvent;
     private String[] locations = {"fields", "town", "pub"};
     private String[] items = {"apple", "money", "grass"};
+
+    private Map<String, Integer> inventory = new LinkedHashMap<>();
+
     private boolean discoveredTown;
+    private boolean bannedFromBar;
     
     private int health = 0;
-    private int apple = 0; 
-    private int money = 0; 
-    private int grass = 0; 
     private int timesSearched;
     private int time;
 
@@ -26,6 +29,10 @@ public class Horse {
         this.discoveredTown = false;
         this.time = 0000;
         this.timesSearched = 0;
+
+        inventory.put("apple", 0);
+        inventory.put("money", 0);
+        inventory.put("grass", 0);
     }
 
     public Horse() {
@@ -45,6 +52,10 @@ public class Horse {
     public boolean getDiscoveredTown() {
         return discoveredTown;
     }
+
+    public boolean getBannedFromBar() {
+        return bannedFromBar;
+    }
         
     public String getTime() {
         int hours = time / 60;
@@ -57,19 +68,7 @@ public class Horse {
     }
 
     public int getItem(String item) {
-        if(Arrays.asList(items).contains(item)) {
-            switch(item) {
-                case "apple":
-                    return apple;
-                case "money":
-                    return money;
-                case "grass":
-                    return grass;
-                default:
-                    break;
-            }
-        }
-        return -1;
+        return inventory.getOrDefault(item, -1);
     }
 
     /* Setters */
@@ -99,12 +98,37 @@ public class Horse {
         discoveredTown = discovered;
     }
 
+    public void setBannedFromBar(boolean banned) {
+        bannedFromBar = banned;
+    }
+
     /* Functions */
+
+    private void rollLoot(LootDrop... drops) {
+        int roll = rand.nextInt(100); // 0 to 99
+        int cumulative = 0;
+
+        for (LootDrop drop : drops) {
+            cumulative += drop.chance;
+            if (roll < cumulative) {
+                int amount = rand.nextInt(drop.maxAmount - drop.minAmount + 1) + drop.minAmount;
+                addItem(drop.item, amount);
+                Util.print(String.format(drop.message, amount));
+                return;
+            }
+        }
+
+        Util.print("You couldn't find anything.");
+    }
+
+    public void addItem(String item, int amount) {
+        inventory.put(item, inventory.getOrDefault(item, 0) + amount);
+    }
+
     public void viewInventory() {
         int index = 1;
-        for (String item : items) {
-            Util.print(String.format("%d. %s: %d", index, item, getItem(item)));
-            index++;
+        for (Map.Entry<String, Integer> entry : inventory.entrySet()) {
+            Util.print(String.format("%d. %s: %d", index++, entry.getKey(), entry.getValue()));
         }
     }
 
@@ -116,43 +140,42 @@ public class Horse {
     }
 
     public void searchForItems(String location) {
-        if(timesSearched != 3) {
-            switch (location) {
-                case "fields":
-                    int search = rand.nextInt(11);
-
-                    if(search >= 8) { // 0-10, greater or equal to 8
-                        int numApples = rand.nextInt(3) + 1; // 1-3
-                        Util.print(String.format("You found %s apples!", numApples));
-                        apple += numApples;
-                    } else if(search >= 4) {
-                        int numGrass = rand.nextInt(6) + 1; // 1-6
-                        Util.print(String.format("You found %s grass!", numGrass));
-                        grass += numGrass;
-                    } else {
-                        Util.print("You couldn't find anything.");
-                    }
-                    
-                    passTime(30);
-                    timesSearched++;
-                    break;
-                case "town":
-                    break;
-                case "pub": 
-                    Util.print("You found some beer!");
-                    Util.sleep(1500);
-                    Util.print("Uh oh.");
-                    Util.sleep(1000);
-                    Util.print("You just took that beer. That guy is NOT happy with you");
-                    Util.sleep(1500);
-                    setCurrentEvent("barFight");
-                    break;
-                default:
-                    Util.print("Unknown location");
-                    return;
-            }
-        } else {
+        if (timesSearched >= 3) {
             Util.print("You're tired, maybe try tomorrow.");
+            return;
         }
+
+        switch (location) {
+            case "fields":
+                rollLoot(
+                    new LootDrop("apple", 30, 1, 3, "You found %d apples!"),
+                    new LootDrop("grass", 35, 1, 6, "You found %d grass!")
+                );
+                break;
+
+            case "town":
+                rollLoot(
+                    new LootDrop("money", 20, 1, 10, "You found some loose change! You have gained $%d."),
+                    new LootDrop("grass", 45, 1, 6, "You found %d grass!")
+                );
+                break;
+
+            case "pub":
+                Util.print("You found some beer!");
+                Util.sleep(1500);
+                Util.print("Uh oh.");
+                Util.sleep(1000);
+                Util.print("You just took that beer. That guy is NOT happy with you");
+                Util.sleep(1500);
+                setCurrentEvent("barFight");
+                return;
+
+            default:
+                Util.print("Unknown location");
+                return;
+        }
+
+        passTime(30);
+        timesSearched++;
     }
 }

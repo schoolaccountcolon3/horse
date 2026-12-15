@@ -55,8 +55,12 @@ public class Locations {
         List<Choice> choices = new ArrayList<>();
 
         choices.add(new Choice("Go to the pub", () -> {
-            horse.setLocation("pub");
-            Util.print("You discover the local pub.");
+            if(horse.getBannedFromBar()) {
+                Util.print("You are banned from the pub.");
+            } else {
+                horse.setLocation("pub");
+                Util.print("You discover the local pub.");
+            }
         }));
 
         choices.add(new Choice("Return to the fields", () -> {

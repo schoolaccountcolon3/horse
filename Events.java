@@ -17,6 +17,7 @@ public class Events {
 
         choices.add(new Choice("Kick him and run outside", () -> {
             Util.print("You knock over three tables and bolt out the door!");
+            horse.setBannedFromBar(true);
             horse.setLocation("town");
             horse.setCurrentEvent(null);
         }));
