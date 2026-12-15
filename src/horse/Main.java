@@ -36,7 +36,9 @@ public class Main {
         Util.print("You are a horse");
         Util.print("What is your name?");
         Util.display();
-        horse.setName(scanner.nextLine());
+
+        System.out.print("> ");
+        horse.setName(scanner.nextLine().trim());
 
         Util.sleep(500);
     }
@@ -69,6 +71,9 @@ public class Main {
                         break;
                     case "pub":
                         Locations.managePub(horse, scanner);
+                        break;
+                    case "inn":
+                        Locations.manageInn(horse, scanner);
                         break;
                     default:
                         Util.print("Unknown location: " + horse.getLocation());

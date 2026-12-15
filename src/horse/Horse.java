@@ -13,8 +13,6 @@ public class Horse {
     private boolean needsToPee;
     private String location;
     private String currentEvent;
-    private String[] locations = {"fields", "town", "pub"};
-    private String[] items = {"apple", "money", "grass"};
 
     private Map<String, Integer> inventory = new LinkedHashMap<>();
     public Store testStore = createTownStore();
@@ -99,9 +97,7 @@ public class Horse {
     }
 
     public void setLocation(String newLocation) {
-        if(Arrays.asList(locations).contains(newLocation)) { 
-            location = newLocation;
-        }
+        location = newLocation;
     }
 
     public void setDiscoveredTown(boolean discovered) {
