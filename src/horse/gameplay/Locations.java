@@ -11,7 +11,7 @@ import java.util.Scanner;
 public class Locations {
     public static void manageGeneric(Horse horse, Scanner scan, List<Choice> choices, boolean showSearch) {
         Util.clearScreen();
-        Util.print(String.format("You are in the %s. (Health: %d | Time: %s | Money: %d)", horse.getLocation(), horse.getHealth(), horse.getTime(), horse.getMoney()));
+        Util.print(String.format("You are in the %s. (Health: %d | Time: %s | Money: $%d)", horse.getLocation(), horse.getHealth(), horse.getTime(), horse.getMoney()));
         Util.print("What would you like to do?");
 
         if(showSearch) {
@@ -118,6 +118,11 @@ public class Locations {
 
         choices.add(new Choice("pee on the floor", () -> {
             Util.basicPrint("Why would you do that???");
+        }));
+
+        choices.add(new Choice("Leave the pub", () -> {
+            horse.setLocation("town");
+            Util.basicPrint("You trot back to the town center.");
         }));
 
         manageGeneric(horse, scan, choices, true);

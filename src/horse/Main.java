@@ -4,8 +4,11 @@ import horse.gameplay.Events;
 import horse.gameplay.Locations;
 import horse.support.Choice;
 import horse.support.Util;
+import horse.support.Store;
 import java.util.Scanner;
 import java.util.List;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 public class Main {
 
@@ -41,6 +44,14 @@ public class Main {
         horse.setName(scanner.nextLine().trim());
 
         Util.sleep(500);
+    }
+
+    public static Store createTownStore() {
+        Map<String, Store.ItemDetails> items = new LinkedHashMap<>();
+        items.put("apple", new Store.ItemDetails(2, 50));
+        items.put("really cool sword", new Store.ItemDetails(1, 100));
+        items.put("test2", new Store.ItemDetails(4, 20));
+        return new Store(items);
     }
 
     public static void main(String[] args) {

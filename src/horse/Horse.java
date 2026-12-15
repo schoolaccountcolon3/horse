@@ -15,7 +15,7 @@ public class Horse {
     private String currentEvent;
 
     private Map<String, Integer> inventory = new LinkedHashMap<>();
-    public Store testStore = createTownStore();
+    public Store testStore = Main.createTownStore();
 
     private boolean discoveredTown;
     private boolean bannedFromBar;
@@ -26,14 +26,6 @@ public class Horse {
     private int time;
 
     private Random rand = new Random();
-
-    private static Store createTownStore() {
-        Map<String, Store.ItemDetails> items = new LinkedHashMap<>();
-        items.put("apple", new Store.ItemDetails(2, 50));
-        items.put("test", new Store.ItemDetails(1, 100));
-        items.put("test2", new Store.ItemDetails(4, 20));
-        return new Store(items);
-    }
 
     public Horse(String name) {
         this.health = 100;
