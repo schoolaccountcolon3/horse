@@ -52,6 +52,9 @@ public class Main {
                     case "barFight":
                         Events.manageBarFight(horse, scanner);
                         break;
+                    case "townStore":
+                        Events.manageGenericStore(horse, scanner, horse.testStore);
+                        break;
                     default:
                         Util.print("Unknown event: " + horse.getCurrentEvent());
                         horse.setCurrentEvent(null);

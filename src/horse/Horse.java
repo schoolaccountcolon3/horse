@@ -1,6 +1,7 @@
 package horse;
 
 import horse.support.LootDrop;
+import horse.support.Store;
 import horse.support.Util;
 import java.util.Arrays;
 import java.util.Random;
@@ -16,6 +17,7 @@ public class Horse {
     private String[] items = {"apple", "money", "grass"};
 
     private Map<String, Integer> inventory = new LinkedHashMap<>();
+    public Store testStore = createTownStore();
 
     private boolean discoveredTown;
     private boolean bannedFromBar;
@@ -26,6 +28,14 @@ public class Horse {
 
     private Random rand = new Random();
 
+    private static Store createTownStore() {
+        Map<String, Store.ItemDetails> items = new LinkedHashMap<>();
+        items.put("apple", new Store.ItemDetails(2, 50));
+        items.put("test", new Store.ItemDetails(1, 100));
+        items.put("test2", new Store.ItemDetails(4, 20));
+        return new Store(items);
+    }
+
     public Horse(String name) {
         this.health = 100;
         this.name = name;
@@ -33,10 +43,6 @@ public class Horse {
         this.discoveredTown = false;
         this.time = 0000;
         this.timesSearched = 0;
-
-        inventory.put("apple", 0);
-        inventory.put("money", 0);
-        inventory.put("grass", 0);
     }
 
     public Horse() {

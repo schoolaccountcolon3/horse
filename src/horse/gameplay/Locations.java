@@ -77,6 +77,11 @@ public class Locations {
             Util.print("You trot back to the fields.");
         }));
 
+        choices.add(new Choice("Check out the local market", () -> {
+            horse.setCurrentEvent("townStore");
+            Util.print("You walk up to the market.");
+        }));
+
         manageGeneric(horse, scan, choices);
     }
 

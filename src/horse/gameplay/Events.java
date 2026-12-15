@@ -3,12 +3,51 @@ package horse.gameplay;
 import horse.Horse;
 import horse.Main;
 import horse.support.Choice;
+import horse.support.Store;
 import horse.support.Util;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
 public class Events {
+    public static void manageGenericStore(Horse horse, Scanner scan, Store store) {
+        Util.clearScreen();
+        Util.print(String.format("Welcome to the store! (Health: %d | Time: %s)", horse.getHealth(), horse.getTime()));
+        Util.print("Here is what is for sale.");
+
+        List<Choice> choices = new ArrayList<>();
+
+        int i = 1;
+        for (String item : store) {
+            Store.ItemDetails details = store.getItem(item);
+            if (details.amount() <= 0) {
+                continue;
+            }
+
+            choices.add(new Choice(String.format("%s: $%d | %d left", item, details.cost(), details.amount()), () -> {
+                // TODO add money management
+                Store.ItemDetails current = store.getItem(item);
+                if (current.amount() <= 0) {
+                    Util.print(item + " is sold out.");
+                    return;
+                }
+
+                store.setItemAmount(item, current.amount() - 1);
+                horse.addItem(item, 1);
+                Util.print("You bought " + item + ".");
+            }));
+        }
+
+        choices.add(new Choice("Leave the market", () -> {
+            horse.setCurrentEvent(null);
+        }));
+
+        Main.runMenu(scan, choices);
+        Util.display();
+        Util.sleep(1000);
+    }
+
     public static void manageBarFight(Horse horse, Scanner scan) {
         Util.clearScreen();
         Util.print(String.format("BAR FIGHT! (Health: %d | Time: %s)", horse.getHealth(), horse.getTime()));
