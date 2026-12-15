@@ -1,3 +1,9 @@
+package horse.gameplay;
+
+import horse.Horse;
+import horse.Main;
+import horse.support.Choice;
+import horse.support.Util;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -28,6 +34,7 @@ public class Events {
         }));
 
         Main.runMenu(scan, choices);
+        Util.display();
         Util.sleep(1000);
     }
 }

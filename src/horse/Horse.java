@@ -1,3 +1,7 @@
+package horse;
+
+import horse.support.LootDrop;
+import horse.support.Util;
 import java.util.Arrays;
 import java.util.Random;
 import java.util.LinkedHashMap;

@@ -1,3 +1,5 @@
+package horse.support;
+
 public class LootDrop {
     public final String item;
     public final int chance;

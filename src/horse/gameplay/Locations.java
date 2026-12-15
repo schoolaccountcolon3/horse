@@ -1,3 +1,9 @@
+package horse.gameplay;
+
+import horse.Horse;
+import horse.Main;
+import horse.support.Choice;
+import horse.support.Util;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -16,10 +22,12 @@ public class Locations {
             Util.clearScreen();
             horse.viewInventory();
             Util.print("Press Enter to exit");
+            Util.display();
             scan.nextLine();
         }));
 
         Main.runMenu(scan, choices);
+        Util.display();
         Util.sleep(1000);
     }
 

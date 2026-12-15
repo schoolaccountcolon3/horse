@@ -1,3 +1,9 @@
+package horse;
+
+import horse.gameplay.Events;
+import horse.gameplay.Locations;
+import horse.support.Choice;
+import horse.support.Util;
 import java.util.Scanner;
 import java.util.List;
 
@@ -7,6 +13,7 @@ public class Main {
         for (int i = 0; i < choices.size(); i++) {
             Util.print((i + 1) + ". " + choices.get(i).label);
         }
+        Util.display();
     
         while (true) {
             System.out.print("> ");
@@ -19,6 +26,7 @@ public class Main {
                 }
             } catch (NumberFormatException ignored) {}
             Util.print("Please enter a number from 1 to " + choices.size() + ".");
+            Util.display();
         }
     }
 
@@ -27,6 +35,7 @@ public class Main {
         Util.print("Welcome to Horse Simulator!");
         Util.print("You are a horse");
         Util.print("What is your name?");
+        Util.display();
         horse.setName(scanner.nextLine());
 
         Util.sleep(500);
@@ -60,12 +69,14 @@ public class Main {
                         break;
                     default:
                         Util.print("Unknown location: " + horse.getLocation());
+                        Util.display();
                         return;
                 }
             }
         }
     
         Util.print("Game over!");
+        Util.display();
         scanner.close();
     }
 }

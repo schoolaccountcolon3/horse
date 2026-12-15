@@ -21,11 +21,11 @@ fi
 mkdir -p compiled
 
 echo "Compiling..."
-if ! "$JAVAC" -d compiled ./*.java; then
+if ! find src -type f -name '*.java' -exec "$JAVAC" -d compiled {} +; then
     echo "Compilation failed." >&2
     exit 1
 fi
 
 echo "Running Main..."
 echo
-"$JAVA" -cp compiled Main
+"$JAVA" -cp compiled horse.Main

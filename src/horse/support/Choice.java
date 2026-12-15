@@ -1,3 +1,5 @@
+package horse.support;
+
 public class Choice {
     public final String label;
     public final Runnable action;
