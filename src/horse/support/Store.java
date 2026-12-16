@@ -25,13 +25,15 @@ public class Store implements Iterable<String> {
     }
 
     private final Map<String, ItemDetails> items;
+    private String name;
 
     public Store() {
-        this(new LinkedHashMap<>());
+        this(new LinkedHashMap<>(), "store");
     }
 
-    public Store(Map<String, ItemDetails> items) {
+    public Store(Map<String, ItemDetails> items, String name) {
         this.items = new LinkedHashMap<>(items);
+        this.name = name;
     }
 
     public Map<String, ItemDetails> getItems() {
@@ -40,6 +42,10 @@ public class Store implements Iterable<String> {
 
     public ItemDetails getItem(String itemName) {
         return items.getOrDefault(itemName, new ItemDetails(0, 0));
+    }
+
+    public String getName() {
+        return name;
     }
 
     @Override

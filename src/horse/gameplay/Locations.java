@@ -104,6 +104,11 @@ public class Locations {
             Util.basicPrint("You decide to go get some sleep at the inn.");
         }));
 
+        choices.add(new Choice("Visit the Jail", () -> {
+            horse.setLocation("jail");
+            Util.basicPrint("You go check out the local jail.");
+        }));
+
         choices.add(new Choice("Return to the fields", () -> {
             horse.setLocation("fields");
             horse.passTime(60);

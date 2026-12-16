@@ -13,12 +13,11 @@ import java.util.Scanner;
 public class Events {
     public static void manageGenericStore(Horse horse, Scanner scan, Store store) {
         Util.clearScreen();
-        Util.print(String.format("Welcome to the store! (Money: $%d | Time: %s)", horse.getMoney(), horse.getTime()));
+        Util.print(String.format("Welcome to %s! (Money: $%d | Time: %s)", store.getName(), horse.getMoney(), horse.getTime()));
         Util.print("Here is what is for sale.");
 
         List<Choice> choices = new ArrayList<>();
 
-        int i = 1;
         for (String item : store) {
             Store.ItemDetails details = store.getItem(item);
             if (details.amount() <= 0) {
@@ -39,7 +38,7 @@ public class Events {
             }));
         }
 
-        choices.add(new Choice("Leave the market", () -> {
+        choices.add(new Choice(String.format("Leave %s", store.getName()), () -> {
             horse.setCurrentEvent(null);
         }));
 
@@ -54,6 +53,20 @@ public class Events {
         Util.print("The angry patron swings at you! What do you do?");
 
         List<Choice> choices = new ArrayList<>();
+
+        if(horse.getItem("really cool sword") != -1) {
+            choices.add(new Choice("Fight Back (Sword)", () -> {
+                Util.basicPrint("You hit the man with your sword, injuring him.");
+                Util.sleep(1000);
+                Util.basicPrint("Oh oh. You gotta get out of here.");
+                Util.sleep(1000);
+                Util.basicPrint("You run back to the town, unsure where to go now.");
+                Util.sleep(1000);
+                horse.setCurrentEvent(null);
+                horse.setBannedFromBar(true);
+                horse.setLocation("town");
+            }));
+        }
 
         choices.add(new Choice("Dodge and apologize", () -> {
             Util.basicPrint("You duck gracefully. He calms down.");

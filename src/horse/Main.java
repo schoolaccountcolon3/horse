@@ -51,7 +51,7 @@ public class Main {
         items.put("apple", new Store.ItemDetails(2, 50));
         items.put("really cool sword", new Store.ItemDetails(1, 100));
         items.put("test2", new Store.ItemDetails(4, 20));
-        return new Store(items);
+        return new Store(items, "the market");
     }
 
     public static void main(String[] args) {
