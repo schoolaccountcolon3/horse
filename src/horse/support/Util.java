@@ -32,7 +32,7 @@ public class Util {
 
         StringBuilder border = new StringBuilder("+");
         for (int i = 0; i < width + 2; i++) {
-            border.append('—');
+            border.append('-');
         }
         border.append('+');
 
