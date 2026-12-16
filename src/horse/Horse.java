@@ -18,11 +18,13 @@ public class Horse {
 
     private boolean discoveredTown;
     private boolean bannedFromBar;
+    private boolean isInJail;
     
     private int health = 0;
     private int money = 0;
     private int timesSearched;
     private int time;
+    private int wanted;
 
     private Random rand = new Random();
 
@@ -33,6 +35,7 @@ public class Horse {
         this.discoveredTown = false;
         this.time = 0000;
         this.timesSearched = 0;
+        this.wanted = 0;
     }
 
     public Horse() {
@@ -75,6 +78,14 @@ public class Horse {
         return inventory.getOrDefault(item, -1);
     }
 
+    public boolean getIsInJail() {
+        return this.isInJail;
+    }
+
+    public int getWanted() {
+        return this.wanted;
+    }
+
     /* Setters */
 
     public void setHealth(int newHealth) {
@@ -108,8 +119,24 @@ public class Horse {
         bannedFromBar = banned;
     }
 
+    public void setIsInJail(boolean jail) {
+        isInJail = jail;
+    }
+
+    public void setWanted(int wanted) {
+        this.wanted = wanted;
+    }
+
     /* Functions */
 
+    public void takeDamage(int damage) {
+        this.setHealth(this.getHealth() - damage);
+    }
+
+    public void increaseWanted(int wanted) {
+        this.setWanted(this.getWanted() + wanted);
+    }
+    
     private void rollLoot(LootDrop... drops) {
         int roll = rand.nextInt(100); // 0 to 99
         int cumulative = 0;
@@ -183,6 +210,12 @@ public class Horse {
                 Util.sleep(1500);
                 setCurrentEvent("barFight");
                 return;
+
+            case "jail":
+                rollLoot(
+                    new LootDrop("gun", 10, 1, 1, "You found a gun!")
+                );
+                break;
 
             default:
                 Util.print("Unknown location");

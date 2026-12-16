@@ -9,6 +9,7 @@ import java.util.Scanner;
 import java.util.List;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Random;
 
 public class Main {
 
@@ -55,6 +56,7 @@ public class Main {
     }
 
     public static void main(String[] args) {
+        Random rand = new Random();
         Scanner scanner = new Scanner(System.in);
         Horse horse = new Horse();
         setup(horse, scanner);
@@ -73,7 +75,8 @@ public class Main {
                         horse.setCurrentEvent(null);
                 }
             } else {
-                switch (horse.getLocation()) {
+                if (rand.nextInt(100) >= horse.getWanted()) {
+                    switch (horse.getLocation()) {
                     case "fields":
                         Locations.manageFields(horse, scanner);
                         break;
@@ -86,11 +89,18 @@ public class Main {
                     case "inn":
                         Locations.manageInn(horse, scanner);
                         break;
+                    case "jail":
+                        Locations.manageJail(horse, scanner);
+                        break;
                     default:
                         Util.basicPrint("Unknown location: " + horse.getLocation());
                         Util.display();
                         return;
+                    }
+                } else {
+                    horse.setCurrentEvent("policeEncounter");
                 }
+                
             }
         }
     

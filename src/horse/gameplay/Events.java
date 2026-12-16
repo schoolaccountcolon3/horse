@@ -64,6 +64,7 @@ public class Events {
                 Util.sleep(1000);
                 horse.setCurrentEvent(null);
                 horse.setBannedFromBar(true);
+                horse.increaseWanted(30);
                 horse.setLocation("town");
             }));
         }

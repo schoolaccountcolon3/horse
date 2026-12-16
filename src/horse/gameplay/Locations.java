@@ -7,8 +7,12 @@ import horse.support.Util;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+import java.util.Random;
 
 public class Locations {
+
+
+
     public static void manageGeneric(Horse horse, Scanner scan, List<Choice> choices, boolean showSearch) {
         Util.clearScreen();
         Util.print(String.format("You are in the %s. (Health: %d | Time: %s | Money: $%d)", horse.getLocation(), horse.getHealth(), horse.getTime(), horse.getMoney()));
@@ -70,7 +74,9 @@ public class Locations {
 
 
         choices.add(new Choice("Go to sleep", () -> {
-            horse.passTime(300);
+            Util.basicPrint("How much would you like to sleep?");
+            int minutes = scan.nextInt();
+            horse.passTime(minutes);
             Util.basicPrint("You decide to take a nap.");
         }));
 
@@ -129,6 +135,39 @@ public class Locations {
             horse.setLocation("town");
             Util.basicPrint("You trot back to the town center.");
         }));
+
+        manageGeneric(horse, scan, choices, true);
+    }
+
+    public static void manageJail(Horse horse, Scanner scan) {
+        Random rand = new Random();
+        List<Choice> choices = new ArrayList<>();
+
+        if (horse.getIsInJail()) {
+            choices.add(new Choice("pee on the floor", () -> {
+                Util.basicPrint("Why would you do that???");
+            }));
+            choices.add(new Choice("Try to escape", () -> {
+                Util.basicPrint("You tried to escape");
+                if (rand.nextInt(100) <= 90) {
+                    Util.basicPrint("Escape attempt failed");
+                    horse.takeDamage(5);
+                } else {
+                    Util.basicPrint("You escaped!");
+                    horse.setIsInJail(false);
+                    horse.increaseWanted(20);
+                }
+            }));
+        } else {
+            choices.add(new Choice("pee on the floor", () -> {
+                Util.basicPrint("Why would you do that???");
+            }));
+
+            choices.add(new Choice("Leave the jail", () -> {
+                horse.setLocation("town");
+                Util.basicPrint("You trot back to the town center.");
+            }));
+        }
 
         manageGeneric(horse, scan, choices, true);
     }
