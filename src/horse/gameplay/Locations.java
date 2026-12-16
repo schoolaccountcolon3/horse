@@ -14,6 +14,12 @@ public class Locations {
 
 
     public static void manageGeneric(Horse horse, Scanner scan, List<Choice> choices, boolean showSearch) {
+        Random rand = new Random();
+        if (rand.nextInt(100) < horse.getWanted()) {
+            horse.setCurrentEvent("policeEncounter");
+            return;
+        }
+
         Util.clearScreen();
         Util.print(String.format("You are in the %s. (Health: %d | Time: %s | Money: $%d)", horse.getLocation(), horse.getHealth(), horse.getTime(), horse.getMoney()));
         Util.print("What would you like to do?");

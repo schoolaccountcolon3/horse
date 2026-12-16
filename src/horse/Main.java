@@ -70,13 +70,15 @@ public class Main {
                     case "townStore":
                         Events.manageGenericStore(horse, scanner, horse.testStore);
                         break;
+                    case "policeEncounter":
+                        Events.managePoliceEncounter(horse, scanner);
+                        break;
                     default:
                         Util.print("Unknown event: " + horse.getCurrentEvent());
                         horse.setCurrentEvent(null);
                 }
             } else {
-                if (rand.nextInt(100) >= horse.getWanted()) {
-                    switch (horse.getLocation()) {
+                switch (horse.getLocation()) {
                     case "fields":
                         Locations.manageFields(horse, scanner);
                         break;
@@ -97,10 +99,6 @@ public class Main {
                         Util.display();
                         return;
                     }
-                } else {
-                    horse.setCurrentEvent("policeEncounter");
-                }
-                
             }
         }
     
