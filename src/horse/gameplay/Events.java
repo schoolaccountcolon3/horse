@@ -15,10 +15,22 @@ public class Events {
     public static void manageGenericStore(Horse horse, Scanner scan, Store store) {
         Util.clearScreen();
         Util.print(String.format("Welcome to %s! (Money: $%d | Time: %s)", store.getName(), horse.getMoney(), horse.getTime()));
-        Util.print("Here is what is for sale.");
 
         List<Choice> choices = new ArrayList<>();
+        choices.add(new Choice("Buy items", () -> manageStoreBuy(horse, scan, store)));
+        choices.add(new Choice("Sell items", () -> manageStoreSell(horse, scan, store)));
+        choices.add(new Choice(String.format("Leave %s", store.getName()), () -> horse.setCurrentEvent(null)));
 
+        Main.runMenu(scan, choices);
+        Util.display();
+        Util.sleep(1000);
+    }
+
+    private static void manageStoreBuy(Horse horse, Scanner scan, Store store) {
+        Util.clearScreen();
+        Util.print(String.format("Items for sale (Money: $%d)", horse.getMoney()));
+
+        List<Choice> choices = new ArrayList<>();
         for (String item : store) {
             Store.ItemDetails details = store.getItem(item);
             if (details.amount() <= 0) {
@@ -26,26 +38,59 @@ public class Events {
             }
 
             choices.add(new Choice(String.format("%s: $%d | %d left", item, details.cost(), details.amount()), () -> {
-                // TODO add money management
                 Store.ItemDetails current = store.getItem(item);
                 if (current.amount() <= 0) {
                     Util.basicPrint(item + " is sold out.");
                     return;
                 }
+                if (horse.getMoney() < current.cost()) {
+                    Util.basicPrint("You don't have enough money to buy " + item + ".");
+                    return;
+                }
 
                 store.setItemAmount(item, current.amount() - 1);
-                horse.addItem(item, 1);
+                horse.addItem(item, new Store.ItemDetails(1, current.cost()));
+                horse.setMoney(horse.getMoney() - current.cost());
                 Util.basicPrint("You bought " + item + ".");
             }));
         }
 
-        choices.add(new Choice(String.format("Leave %s", store.getName()), () -> {
-            horse.setCurrentEvent(null);
-        }));
+        choices.add(new Choice("Back", () -> {}));
 
         Main.runMenu(scan, choices);
-        Util.display();
-        Util.sleep(1000);
+    }
+
+    private static void manageStoreSell(Horse horse, Scanner scan, Store store) {
+        Util.clearScreen();
+        Util.print(String.format("Items to sell (Money: $%d)", horse.getMoney()));
+
+        List<Choice> choices = new ArrayList<>();
+        for (String item : horse.getInventory().keySet()) {
+            Store.ItemDetails details = horse.getItem(item);
+            if (details.amount() <= 0 || details.cost() <= 0) {
+                continue;
+            }
+
+            int sellPrice = Math.max(1, details.cost() / 2);
+            choices.add(new Choice(String.format("%s: $%d each | %d owned", item, sellPrice, details.amount()), () -> {
+                if (horse.removeItem(item, 1)) {
+                    Store.ItemDetails currentStock = store.getItem(item);
+                    if (currentStock.cost() <= 0) {
+                        store.setItemCost(item, details.cost());
+                    }
+                    store.setItemAmount(item, currentStock.amount() + 1);
+                    horse.addMoney(sellPrice);
+                    Util.basicPrint("You sold " + item + " for $" + sellPrice + ".");
+                }
+            }));
+        }
+
+        if (choices.isEmpty()) {
+            Util.print("You don't have any items to sell.");
+        }
+        choices.add(new Choice("Back", () -> {}));
+
+        Main.runMenu(scan, choices);
     }
 
     public static void manageBarFight(Horse horse, Scanner scan) {
@@ -55,7 +100,7 @@ public class Events {
 
         List<Choice> choices = new ArrayList<>();
 
-        if(horse.getItem("really cool sword") != -1) {
+        if (horse.getItem("really cool sword").amount() > 0) {
             choices.add(new Choice("Fight Back (Sword)", () -> {
                 Util.basicPrint("You hit the man with your sword, injuring him.");
                 Util.sleep(1000);
@@ -99,7 +144,7 @@ public class Events {
 
         List<Choice> choices = new ArrayList<>();
 
-        if(horse.getItem("really cool sword") != -1) {
+        if (horse.getItem("really cool sword").amount() > 0) {
             choices.add(new Choice("Fight Back (Sword)", () -> {
                 Util.basicPrint("You hit the man with your sword, injuring him.");
                 Util.sleep(1000);

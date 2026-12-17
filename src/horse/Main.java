@@ -49,9 +49,9 @@ public class Main {
 
     public static Store createTownStore() {
         Map<String, Store.ItemDetails> items = new LinkedHashMap<>();
-        items.put("apple", new Store.ItemDetails(2, 50));
-        items.put("really cool sword", new Store.ItemDetails(1, 100));
-        items.put("test2", new Store.ItemDetails(4, 20));
+        items.put("apple", new Store.ItemDetails(2, Store.getItemPrice("apple")));
+        items.put("really cool sword", new Store.ItemDetails(1, Store.getItemPrice("really cool sword")));
+        items.put("test2", new Store.ItemDetails(4, Store.getItemPrice("test2")));
         return new Store(items, "the market");
     }
 

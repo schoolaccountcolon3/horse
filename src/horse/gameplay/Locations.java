@@ -4,6 +4,7 @@ import horse.Horse;
 import horse.Main;
 import horse.support.Choice;
 import horse.support.Util;
+import horse.support.LootDrop;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -53,6 +54,13 @@ public class Locations {
                 horse.setHealth(horse.getHealth() + 10);
                 Util.basicPrint("You munch some grass. Health is now " + horse.getHealth() + ".");
             }
+        }));
+
+        choices.add(new Choice("Cut down a tree", () -> {
+            horse.rollLoot(
+                new LootDrop("wood", 90, 1, 4, "You cut down a tree and gained %d pieces of wood!")
+            );
+            horse.passTime(60);
         }));
 
         if (!horse.getDiscoveredTown()) {

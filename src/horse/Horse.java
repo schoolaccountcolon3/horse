@@ -13,7 +13,7 @@ public class Horse {
     private String location;
     private String currentEvent;
 
-    private Map<String, Integer> inventory = new LinkedHashMap<>();
+    private Map<String, Store.ItemDetails> inventory = new LinkedHashMap<>();
     public Store testStore = Main.createTownStore();
 
     private boolean discoveredTown;
@@ -74,8 +74,12 @@ public class Horse {
         return currentEvent; 
     }
 
-    public int getItem(String item) {
-        return inventory.getOrDefault(item, -1);
+    public Store.ItemDetails getItem(String item) {
+        return inventory.getOrDefault(item, new Store.ItemDetails(0, 0));
+    }
+
+    public Map<String, Store.ItemDetails> getInventory() {
+        return new LinkedHashMap<>(inventory);
     }
 
     public boolean getIsInJail() {
@@ -137,7 +141,7 @@ public class Horse {
         this.setWanted(this.getWanted() + wanted);
     }
     
-    private void rollLoot(LootDrop... drops) {
+    public void rollLoot(LootDrop... drops) {
         int roll = rand.nextInt(100); // 0 to 99
         int cumulative = 0;
 
@@ -159,7 +163,23 @@ public class Horse {
     }
 
     public void addItem(String item, int amount) {
-        inventory.put(item, inventory.getOrDefault(item, 0) + amount);
+        addItem(item, new Store.ItemDetails(amount, Store.getItemPrice(item)));
+    }
+
+    public void addItem(String item, Store.ItemDetails details) {
+        Store.ItemDetails current = getItem(item);
+        int cost = current.cost() > 0 ? current.cost() : details.cost();
+        inventory.put(item, new Store.ItemDetails(current.amount() + details.amount(), cost));
+    }
+
+    public boolean removeItem(String item, int amount) {
+        Store.ItemDetails current = getItem(item);
+        if (amount <= 0 || current.amount() < amount) {
+            return false;
+        }
+
+        inventory.put(item, new Store.ItemDetails(current.amount() - amount, current.cost()));
+        return true;
     }
 
     public void addMoney(int amount) {
@@ -168,8 +188,8 @@ public class Horse {
 
     public void viewInventory() {
         int index = 1;
-        for (Map.Entry<String, Integer> entry : inventory.entrySet()) {
-            Util.print(String.format("%d. %s: %d", index++, entry.getKey(), entry.getValue()));
+        for (Map.Entry<String, Store.ItemDetails> entry : inventory.entrySet()) {
+            Util.print(String.format("%d. %s: %d", index++, entry.getKey(), entry.getValue().amount()));
         }
     }
 

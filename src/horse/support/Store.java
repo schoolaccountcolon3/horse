@@ -5,6 +5,22 @@ import java.util.Iterator;
 import java.util.Map;
 
 public class Store implements Iterable<String> {
+    private static final Map<String, Integer> ITEM_PRICES = createItemPrices();
+
+    private static Map<String, Integer> createItemPrices() {
+        Map<String, Integer> prices = new LinkedHashMap<>();
+        prices.put("apple", 50);
+        prices.put("grass", 5);
+        prices.put("wood", 20);
+        prices.put("really cool sword", 100);
+        prices.put("test2", 20);
+        prices.put("gun", 200);
+        return prices;
+    }
+
+    public static int getItemPrice(String itemName) {
+        return ITEM_PRICES.getOrDefault(itemName, 0);
+    }
 
     public static final class ItemDetails {
         private final int amount;
